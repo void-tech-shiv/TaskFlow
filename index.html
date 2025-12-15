@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Management Dashboard</h1>
+        </header>
+        
+        <main>
+            <!-- Task Form -->
+            <section class="task-form-section">
+                <h2>Add New Task</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title:</label>
+                        <input type="text" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Description:</label>
+                        <textarea id="taskDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Priority:</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <button type="submit">Add Task</button>
+                </form>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <h2>Filter Tasks</h2>
+                <div class="filters">
+                    <label for="priorityFilter">Filter by Priority:</label>
+                    <select id="priorityFilter">
+                        <option value="all">All</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    
+                    <label for="statusFilter">Filter by Status:</label>
+                    <select id="statusFilter">
+                        <option value="all">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Task List -->
+            <section class="task-list-section">
+                <h2>Your Tasks</h2>
+                <div id="taskList">
+                    <!-- Tasks will be loaded here dynamically -->
+                    <p class="loading">Loading tasks...</p>
+                </div>
+            </section>
+
+            <!-- External Data Section -->
+            <section class="external-data-section">
+                <h2>External Tasks</h2>
+                <button id="loadExternalData">Load External Tasks</button>
+                <div id="externalData">
+                    <!-- External data will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Error Display -->
+            <section class="error-section">
+                <div id="errorMessage" class="error-message hidden">
+                    <!-- Error messages will appear here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

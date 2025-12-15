@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Design homepage layout",
+    "description": "Create wireframes and mockups for the homepage",
+    "priority": "high",
+    "completed": false,
+    "userId": 1
+  },
+  {
+    "id": 2,
+    "title": "Implement user authentication",
+    "description": "Set up login and registration functionality",
+    "priority": "high",
+    "completed": false,
+    "userId": 1
+  },
+  {
+    "id": 3,
+    "title": "Write documentation",
+    "description": "Document the API endpoints and usage",
+    "priority": "medium",
+    "completed": true,
+    "userId": 1
+  },
+  {
+    "id": 4,
+    "title": "Fix responsive design issues",
+    "description": "Ensure the website works on all screen sizes",
+    "priority": "medium",
+    "completed": false,
+    "userId": 1
+  },
+  {
+    "id": 5,
+    "title": "Optimize images",
+    "description": "Compress and optimize all images for faster loading",
+    "priority": "low",
+    "completed": false,
+    "userId": 1
+  }
+]
