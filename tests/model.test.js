@@ -1,0 +1,5 @@
+const {test}=require("node:test");const assert=require("node:assert/strict");const {validateTask,normalizeTasks,saveTask,filterTasks,summarize,toggleTask}=require("../model.js");
+const input={title:"Demo",description:"Details",priority:"high"};
+test("create, complete, edit preserves identity and state",()=>{let r=saveTask([],input,"1","original");r=toggleTask(r,"1");r=saveTask(r,{...input,title:"Updated"},"1","later");assert.deepEqual(r,[{id:"1",title:"Updated",description:"Details",priority:"high",completed:true,createdAt:"original"}]);});
+test("validation and legacy storage",()=>{assert.throws(()=>validateTask({...input,title:"  "}));assert.throws(()=>validateTask({...input,priority:"invalid"}));assert.equal(normalizeTasks([{...input,id:2,completed:true}])[0].id,"2");assert.deepEqual(normalizeTasks(null),[]);});
+test("filter and statistics",()=>{const r=saveTask([],input,"1","now");assert.equal(filterTasks(r,"details","high","pending").length,1);assert.equal(filterTasks(r,"","all","completed").length,0);assert.deepEqual(summarize(r),{total:1,completed:0,pending:1,high:1});});

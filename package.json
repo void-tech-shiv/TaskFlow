@@ -1,0 +1,13 @@
+{
+  "name": "taskflow-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academic local task dashboard",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}
